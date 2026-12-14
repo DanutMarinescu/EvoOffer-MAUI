@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Border xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     xmlns:vm="clr-namespace:EvoOffer.ViewModels;assembly=EvoOffer.Core"
+     x:DataType="vm:MainViewModel"
+     x:Class="EvoOffer.UI.Components.OfferActions"
+     Style="{StaticResource CardStyle}">
+    <Grid x:Name="ActionsLayout" RowDefinitions="76,56,56,56,56,*" RowSpacing="18" ColumnSpacing="12">
+        <Button x:Name="GenerateButton" Text="{DynamicResource GenerateOffer}" ImageSource="document_white.png"
+                TextColor="White" BackgroundColor="#109D50" BorderColor="#0C9549"
+                Clicked="OnGenerateClicked" Padding="16,12" />
+        <Button x:Name="AddServiceButton" Grid.Row="1" Text="{DynamicResource AddServiceToOffer}" ImageSource="plus.png"
+                BackgroundColor="{StaticResource Accent}" BorderColor="#0873E5" TextColor="White"
+                AutomationId="AddServiceToOffer" Padding="12,8" Clicked="OnAddServiceClicked" />
+        <Button x:Name="DiscountButton" Grid.Row="2" Text="{DynamicResource Discount}" ImageSource="percentage.png"
+                AutomationId="EditOfferDiscount" Clicked="OnOfferDiscountClicked" />
+        <Button x:Name="ResetButton" Grid.Row="3" Text="{DynamicResource Reset}" ImageSource="reset.png" Command="{Binding ResetCommand}" />
+        <Button x:Name="ExitButton" Grid.Row="4" Text="{DynamicResource Exit}" ImageSource="close.png" Clicked="OnExitClicked" />
+    </Grid>
+</Border>

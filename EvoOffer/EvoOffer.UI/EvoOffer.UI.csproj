@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../EvoOffer.Maui.props" />
+    <PropertyGroup>
+        <RootNamespace>EvoOffer.UI</RootNamespace>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../EvoOffer.Core/EvoOffer.Core.csproj" />
+        <MauiImage Include="Resources/Images/*.svg" />
+        <MauiImage Include="Resources/Images/template_*.png" />
+    </ItemGroup>
+</Project>

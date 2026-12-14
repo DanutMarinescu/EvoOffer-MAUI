@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Border xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     xmlns:vm="clr-namespace:EvoOffer.ViewModels;assembly=EvoOffer.Core"
+     x:DataType="vm:MainViewModel"
+     x:Class="EvoOffer.UI.Components.ClientDetailsCard"
+     Style="{StaticResource CardStyle}">
+    <Grid x:Name="ClientFields" RowDefinitions="Auto,48,Auto,104" RowSpacing="0">
+        <Label Text="{DynamicResource ClientName}" Style="{StaticResource FieldLabelStyle}" />
+        <Border Grid.Row="1" Style="{StaticResource InputBorderStyle}">
+            <Entry Text="{Binding ClientName}" Placeholder="{DynamicResource EnterClientName}" Margin="12,0"
+                   ReturnType="Next" SemanticProperties.Description="{DynamicResource ClientName}" />
+        </Border>
+        <Label x:Name="CustomTextLabel" Grid.Row="2" Margin="0,20,0,8" FontSize="17">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="{DynamicResource CustomText}" FontAttributes="Bold" />
+                    <Span Text="{DynamicResource AppearsInPdf}" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+        <Border Grid.Row="3" Style="{StaticResource InputBorderStyle}">
+            <Editor Text="{Binding CustomText}" Margin="10,6" AutoSize="Disabled"
+                    Placeholder="{DynamicResource CustomTextPlaceholder}"
+                    SemanticProperties.Description="{DynamicResource CustomOfferText}" />
+        </Border>
+    </Grid>
+</Border>

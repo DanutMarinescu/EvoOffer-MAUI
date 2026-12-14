@@ -1,4 +1,7 @@
 <Project>
+    <PropertyGroup>
+        <Configurations>Debug;QA;Release</Configurations>
+    </PropertyGroup>
     <!-- Set output paths before SDK imports so restore, IDE builds and publish
          all avoid file-provider metadata in the Documents folder. -->
     <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx'))">

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     xmlns:vm="clr-namespace:EvoOffer.ViewModels;assembly=EvoOffer.Core"
+     x:DataType="vm:MainViewModel"
+     x:Class="EvoOffer.UI.Components.OfferFooter"
+     ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="16" Padding="0,4,0,0">
+    <Label Text="{Binding Status}" TextColor="{StaticResource MutedInk}" FontSize="14" LineBreakMode="TailTruncation" MaxLines="1" />
+    <HorizontalStackLayout x:Name="ColumnNavigation" Grid.Column="1" IsVisible="False" Spacing="4" VerticalOptions="Center">
+        <Label Text="{DynamicResource Columns}" FontSize="12" TextColor="{StaticResource MutedInk}" VerticalOptions="Center" />
+        <Button Text="←" FontSize="16" MinimumHeightRequest="24" HeightRequest="24" WidthRequest="28" Padding="0"
+                BackgroundColor="Transparent" BorderWidth="0" Clicked="OnFirstColumnsClicked"
+                SemanticProperties.Description="{DynamicResource ShowFirstColumns}" />
+        <Button Text="→" FontSize="16" MinimumHeightRequest="24" HeightRequest="24" WidthRequest="28" Padding="0"
+                BackgroundColor="Transparent" BorderWidth="0" Clicked="OnLastColumnsClicked"
+                SemanticProperties.Description="{DynamicResource ShowLastColumns}" />
+    </HorizontalStackLayout>
+    <HorizontalStackLayout Grid.Column="2" Spacing="12">
+        <Label Text="{Binding GeneralDiscountSummary}" IsVisible="{Binding HasGeneralDiscount}"
+               TextColor="#B42318" FontSize="14" AutomationId="GeneralDiscountSummary" />
+        <Label Text="{Binding GrandTotalSummary}" TextColor="{StaticResource MutedInk}" FontSize="14" />
+    </HorizontalStackLayout>
+    <Label Grid.Column="3" Text="v1.0.0" TextColor="{StaticResource MutedInk}" FontSize="14" />
+</Grid>

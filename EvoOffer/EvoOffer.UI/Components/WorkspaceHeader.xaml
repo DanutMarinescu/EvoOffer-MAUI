@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     x:Class="EvoOffer.UI.Components.WorkspaceHeader"
+     ColumnDefinitions="Auto,*,Auto" ColumnSpacing="24" MinimumHeightRequest="82">
+    <Image x:Name="BrandIcon" Source="document_outline.png" WidthRequest="60" HeightRequest="64"
+           VerticalOptions="Center" SemanticProperties.Description="{DynamicResource AppTitle}" />
+    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+        <Label x:Name="Heading" SemanticProperties.HeadingLevel="Level1" Text="{DynamicResource AppTitle}" FontSize="34" FontAttributes="Bold" />
+        <Label x:Name="Subtitle" MaxLines="1" LineBreakMode="TailTruncation" Text="{DynamicResource AppSubtitle}"
+               FontSize="19" TextColor="{StaticResource MutedInk}" />
+    </VerticalStackLayout>
+    <Button x:Name="SettingsButton" Grid.Column="2" Text="{DynamicResource Settings}" ImageSource="settings.png"
+            BackgroundColor="Transparent" BorderWidth="0" FontAttributes="None"
+            VerticalOptions="Center" Padding="12,8" Clicked="OnSettingsClicked" />
+</Grid>

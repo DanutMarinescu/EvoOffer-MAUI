@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="EvoOffer/EvoOffer.csproj" />
+  <Project Path="EvoOffer.Core/EvoOffer.Core.csproj" />
+  <Project Path="EvoOffer.UI/EvoOffer.UI.csproj" />
 </Solution>

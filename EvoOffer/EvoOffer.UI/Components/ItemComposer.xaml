@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     xmlns:controls="clr-namespace:EvoOffer.Controls"
+     xmlns:models="clr-namespace:EvoOffer.Models;assembly=EvoOffer.Core"
+     xmlns:vm="clr-namespace:EvoOffer.ViewModels;assembly=EvoOffer.Core"
+     x:DataType="vm:MainViewModel"
+     x:Class="EvoOffer.UI.Components.ItemComposer"
+     ColumnDefinitions="1.1*,1.15*,152,184" RowDefinitions="Auto" ColumnSpacing="16" RowSpacing="12">
+    <VerticalStackLayout x:Name="CategoryField">
+        <Label Text="{DynamicResource Category}" Style="{StaticResource FieldLabelStyle}" />
+        <Border HeightRequest="48" Style="{StaticResource InputBorderStyle}">
+            <controls:CategoryDropdown Title="{DynamicResource SelectCategory}" ItemsSource="{Binding Categories}"
+                    SelectedItem="{Binding SelectedCategory}" />
+        </Border>
+    </VerticalStackLayout>
+    <VerticalStackLayout x:Name="ItemField" Grid.Column="1">
+        <Label Text="{DynamicResource Item}" Style="{StaticResource FieldLabelStyle}" />
+        <Border HeightRequest="48" Style="{StaticResource InputBorderStyle}">
+            <controls:DropdownPicker Title="{DynamicResource SelectItem}" ItemsSource="{Binding AvailableItems}"
+                    ItemDisplayBinding="{Binding Name, x:DataType=models:CatalogItem}"
+                    SelectedItem="{Binding SelectedItem}"
+                    SemanticProperties.Description="{DynamicResource ProductOrService}" />
+        </Border>
+    </VerticalStackLayout>
+    <VerticalStackLayout x:Name="QuantityField" Grid.Column="2">
+        <Label Text="{DynamicResource Quantity}" Style="{StaticResource FieldLabelStyle}" />
+        <controls:QuantityInput HeightRequest="48" Text="{Binding NewQuantityText}"
+                                HasError="{Binding NewQuantityHasError}" />
+    </VerticalStackLayout>
+    <Button x:Name="AddButton" Grid.Column="3" Text="{DynamicResource Add}" ImageSource="plus.png"
+            BackgroundColor="{StaticResource Accent}" BorderColor="#0873E5" TextColor="White"
+            VerticalOptions="End" HeightRequest="48" Command="{Binding AddCommand}" />
+</Grid>
