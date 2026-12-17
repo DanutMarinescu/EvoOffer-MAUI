@@ -27,8 +27,6 @@ $publishArguments = @(
     'publish', $projectPath,
     '-f', $framework, '-c', 'Release',
     "-p:RuntimeIdentifierOverride=win-$Architecture",
-    '-p:WindowsPackageType=None',
-    '-p:WindowsAppSDKSelfContained=true',
     '-p:SelfContained=true',
     '-p:PublishSingleFile=false',
     '-p:PublishTrimmed=false',
